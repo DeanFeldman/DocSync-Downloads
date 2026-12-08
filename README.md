@@ -1,5 +1,7 @@
 # DocSync
 
+**[Visit the DocSync website](https://deanfeldman.github.io/DocSync-Downloads/)** for downloads, product information and the Windows setup guide.
+
 DocSync is a Windows desktop app for editing related Word documents. Open a set of DOCX files, edit in the embedded ONLYOFFICE editor, and apply changes to matching paragraphs across the set. DocSync stores your documents and version history on your device.
 
 ## Download for Windows
