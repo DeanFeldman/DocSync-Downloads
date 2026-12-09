@@ -1,0 +1,11 @@
+[hidden]{display:none!important}
+#main form{display:grid;gap:12px;margin-block:16px}
+#main label{display:grid;gap:5px;font-size:14px;font-weight:600;margin-block:8px}
+#main input,#main textarea,#main select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);width:100%}
+#main textarea{min-height:120px;resize:vertical}
+#main button{font:inherit;font-size:14px;font-weight:600;padding:10px 15px;background:var(--gold);color:white;border:0;border-radius:7px;cursor:pointer;margin:4px 4px 4px 0}
+#main button:disabled{opacity:.5;cursor:wait}
+#main :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.support-post{background:white;border:1px solid var(--line);border-radius:10px;padding:16px;margin-block:12px;overflow-wrap:anywhere}
+.support-post p{white-space:pre-wrap}
+#notice{color:var(--teal);font-weight:600}
