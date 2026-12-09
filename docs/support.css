@@ -9,3 +9,28 @@
 .support-post{background:white;border:1px solid var(--line);border-radius:10px;padding:16px;margin-block:12px;overflow-wrap:anywhere}
 .support-post p{white-space:pre-wrap}
 #notice{color:var(--teal);font-weight:600}
+
+.support-shell{padding-block:36px 56px}
+.support-hero{background:var(--gold);color:white;padding:clamp(24px,5vw,52px);border-radius:18px;margin-bottom:20px}
+.support-hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:-1.5px;margin-bottom:12px}
+.support-hero .lead{color:#e1e9f4;margin:0;line-height:1.6}
+.support-hero .status-dot{background:#76d6c8}
+.support-panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,28px);min-width:0}
+.auth-panel,#recovery{max-width:480px;margin-inline:auto!important}
+.forum-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.forum-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:20px;align-items:start}
+.support-panel h2{margin-top:0;font-size:22px;color:var(--gold)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
+#main .mine{display:flex;align-items:center;gap:8px}
+#main .mine input{width:auto}
+#main button.secondary{background:white;color:var(--gold);border:1px solid var(--line)}
+#main button:hover:not(:disabled){background:var(--teal);color:white}
+.support-post h3{margin:0 0 8px;font-size:18px;color:var(--gold)}
+.support-post p{margin:8px 0;line-height:1.6}
+.support-post .post-meta,.small,.support-footer{font-size:13px;color:var(--muted)}
+.support-status{display:inline-block;border-radius:20px;background:#e6f4f1;color:#075c55;padding:4px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+#notice{padding:12px 16px;background:#e6f4f1;border-radius:8px;overflow-wrap:anywhere}
+#detail{scroll-margin-top:120px}
+#detail h2{overflow-wrap:anywhere}
+@media(max-width:900px){.forum-layout{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+@media(max-width:480px){.support-shell{width:calc(100% - 24px)}.filters{grid-template-columns:1fr}.forum-toolbar h2{font-size:19px}}

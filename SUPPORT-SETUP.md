@@ -11,13 +11,15 @@ Use a dedicated Supabase project to isolate support accounts from DocSync docume
    insert into public.support_admins(user_id) values ('YOUR-USER-UUID');
    ```
    Sign out and back in. To revoke admin access delete that UUID from support_admins.
-6. Test with two ordinary accounts and one administrator. Verify registration, recovery, deep-link login, drafts, search, replies, moderation, status, script-like text, and direct API attempts to spoof authors or change roles/status. Verify signed-out reads fail. Test desktop and mobile.
+6. Test with two ordinary accounts and one administrator. Verify registration, recovery, deep-link login, drafts, search, replies, moderation, status, script-like text, and direct API attempts to spoof authors or change roles/status. Verify signed-out reads succeed and all signed-out writes fail. Test desktop and mobile.
 7. Configure database backups and test restore including Auth users, role assignments, threads and replies. Confirm plan costs, backup retention, export and recovery requirements before public launch.
 
 ## Visibility and moderation
 
-All signed-in users can read and reply to open/answered threads. Email addresses are not displayed; authors use pseudonymous IDs. No ordinary-user editing or deletion; administrators can remove posts and resolve/reopen threads. Account deletion is handled by administrators in Supabase Auth and cascades to authored threads (including their replies) and authored replies. Explain this to users before launch. Retention is indefinite until deletion; establish a published retention and removal process before launch. Drafts are stored in the current browser tab's session storage, scoped by user. Do not post confidential content.
+Anyone can read threads and replies, including without an account. Signed-in users can reply to open/answered threads. Email addresses are not displayed; authors use pseudonymous IDs. No ordinary-user editing or deletion; administrators can remove posts and resolve/reopen threads. Account deletion is handled by administrators in Supabase Auth and cascades to authored threads (including their replies) and authored replies. Explain this to users before launch. Retention is indefinite until deletion; establish a published retention and removal process before launch. Drafts are stored in the current browser tab's session storage, scoped by user. Do not post confidential content.
 
 Basic database posting limits are five threads per hour and five replies per minute per account. Enable Auth abuse controls separately. The existing GitHub support route remains a fallback during setup. No document uploads or telemetry.
 
 This implementation requires live integration testing; the repository changes alone do not provision Supabase or verify production security.
+
+Existing installations: run `supabase/public-read.sql` once to enable guest reading. Fresh installations already include the policies. Review existing posts for private content before enabling public access.

@@ -15,39 +15,37 @@
     <a class="brand" href="./">DocSync</a>
     <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a><a href="setup.html">Setup guide</a><a href="releases.html">Releases</a><a class="nav-download" href="./#download">Get DocSync</a></nav>
   </header>
-  <main class="guide wrap" id="main">
-  <h1>DocSync Support</h1>
-  <p class="lead">Ask questions and get help with DocSync.</p>
-  <p>Threads are visible to all signed-in support users. Do not post confidential documents, credentials or contact details.</p>
+  <main class="support-shell wrap" id="main">
+  <div class="support-hero"><p class="eyebrow"><span class="status-dot"></span>DOCSYNC COMMUNITY</p><h1>How can we help?</h1>
+  <p class="lead">Search support discussions, ask a question or get help from the DocSync team.</p></div>
+  <p>Threads and replies are public, including to visitors without an account. Do not post confidential documents, credentials or contact details.</p>
   <p id="notice" role="status" aria-live="polite">Loading support…</p>
-  <section id="auth" hidden>
-    <h2>Sign in or register</h2>
+  <section id="auth" class="support-panel auth-panel" hidden>
+    <h2>Welcome to DocSync Support</h2><p>Use your email to join the support community.</p>
     <form id="login">
       <label>Email<input id="email" type="email" required autocomplete="email"></label>
       <label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password"></label>
-      <button>Sign in</button><button type="button" id="register">Register</button><button type="button" id="reset">Forgot password</button>
+      <button>Sign in</button><button class="secondary" type="button" id="register">Create account</button><button class="secondary" type="button" id="reset">Forgot password?</button>
     </form>
   </section>
   <form id="recovery" hidden><label>New password<input id="new-password" type="password" minlength="8" required autocomplete="new-password"></label><button>Update password</button></form>
   <section id="forum" hidden>
-    <button id="logout">Sign out</button>
-    <h2>New support thread</h2>
+    <div class="forum-toolbar"><h2>Support community</h2><button class="secondary" id="logout" hidden>Sign out</button></div><div class="forum-layout"><aside class="support-panel" id="composer" hidden><h2>Ask a question</h2>
     <form id="new-thread">
       <label>Title<input name="title" required maxlength="160"></label>
       <label>Description<textarea name="body" required maxlength="10000"></textarea></label>
       <label>App version<input name="version" maxlength="80"></label>
       <label>Category<select name="category"><option>Other</option><option>Installation</option><option>Editing</option><option>Sync</option></select></label>
       <button>Create thread</button>
-    </form>
-    <h2>Support threads</h2>
+    </form><p class="small">Need account or data removal? Contact the support team through the fallback support route below without posting private information.</p></aside><div class="support-panel discussions"><h2>Discussions</h2><div class="filters">
     <label>Search titles and descriptions<input id="search" type="search"></label>
     <label>Status<select id="filter"><option>All</option><option>Open</option><option>Answered</option><option>Resolved</option></select></label>
     <label>Order<select id="order"><option value="activity_at">Recent activity</option><option value="created_at">Newest</option></select></label>
-    <button id="refresh">Refresh</button>
+    <button class="secondary" id="refresh">Refresh</button></div><label class="mine" id="mine-label" hidden><input type="checkbox" id="mine"> My threads only</label>
     <div id="threads"></div>
-    <section id="detail" hidden></section>
+    <section id="detail" hidden></section></div></div>
   </section>
-  <p><a href="setup.html">Setup and troubleshooting guide</a> · <a href="https://github.com/DeanFeldman/DocSync-Downloads/issues/new?title=DocSync%20support">Existing public support form</a></p>
+  <p class="support-footer"><a href="setup.html">Setup and troubleshooting guide</a> · <a href="https://github.com/DeanFeldman/DocSync-Downloads/issues/new?title=DocSync%20support">Existing public support form</a></p>
 </main>
   <footer class="wrap"><a class="brand" href="./">DocSync</a><p>Related documents. Kept in sync.</p><nav aria-label="Footer"><a href="setup.html">Setup</a><a href="releases.html">All releases</a><a href="support.html" aria-current="page">Support</a></nav></footer>
 </body>

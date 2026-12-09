@@ -58,3 +58,8 @@ revoke all on function public.support_before_post() from public;
 create trigger support_thread_guard before insert on public.support_threads for each row execute function public.support_before_post();
 create trigger support_reply_guard before insert on public.support_replies for each row execute function public.support_before_post();
 -- Account deletion is handled by an administrator in Auth; cascading deletes remove authored threads and replies.
+
+-- Public discussion browsing; no anonymous writes.
+grant select on public.support_threads, public.support_replies to anon;
+create policy thread_public_read on public.support_threads for select to anon using(true);
+create policy reply_public_read on public.support_replies for select to anon using(true);
