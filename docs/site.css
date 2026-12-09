@@ -8,3 +8,14 @@
 
 /* Shared DocSync app colours, controls and typography. */
 .brand{color:var(--ink);font-weight:800;letter-spacing:-.5px}.primary{background:#173b68;border:1px solid #173b68}.primary:hover{background:#102d51}.nav-download{background:#fff;color:#173b68;font-weight:750}.site-header{background:#fff;border:1px solid var(--line);border-radius:0 0 14px 14px;padding-inline:24px;min-height:74px}.hero{padding-block:28px}.hero-description{font-size:21px;line-height:1.65;color:var(--ink);font-weight:600}.preview-top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}.preview-local{color:var(--muted)}.preview{box-shadow:0 18px 48px rgba(25,42,68,.1)}.section-heading h2,.careful-grid h2{color:#173b68}.comparison h3{font-weight:750}.download-section{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 48px rgba(25,42,68,.1)}.download-card .primary{color:#fff}.release-links{color:#173b68}.jump{color:#173b68}.preview-caption{background:#f8fafc}.careful-section{background:#fff}.guide h1{color:#173b68}.guide h2{color:#173b68}.paper h3{font-family:inherit}@media(max-width:760px){.site-header{padding-inline:16px}.hero-description{font-size:19px}.hero{padding-block:26px}.site-header nav{gap:12px}.brand{font-size:22px}}@media(max-width:400px){.site-header nav>a[href="setup.html"]{display:none}}
+
+/* Release history uses the app's compact cards and navy/teal controls. */
+.release-date,.release-history-note{font-size:12px;line-height:1.8;color:var(--muted)}
+.release-history .section-heading{align-items:end;margin-bottom:18px}.release-history .eyebrow{color:var(--teal)}.release-history h2{font-size:32px}.release-history-note{margin:0 0 18px}
+[data-release-history]{display:grid;gap:14px}.release-history-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.release-history-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.release-history-header h3{margin:0;color:#173b68;font-weight:750;font-size:20px}.release-history-header p{margin:6px 0 0}
+.release-badge{font-size:11px;color:var(--teal);background:#e8f7f4;border-radius:6px;padding:5px 9px;white-space:nowrap}
+.release-history-links{display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:12px;margin:16px 0}.release-history-links .button{padding:10px 16px;font-size:12px}
+.release-history-card details{border-top:1px solid var(--line);padding-top:12px}.release-history-card summary{font-size:13px;color:#173b68}.release-notes{font-size:13px;color:var(--muted);line-height:1.8}.release-notes h4{font-size:14px;color:var(--ink);margin-bottom:8px}.release-notes li{margin-bottom:6px}
+.download-card .release-date{margin-top:7px}
+@media(max-width:760px){.release-history-header{flex-wrap:wrap}.release-history-card{padding:18px}.release-history h2{font-size:28px}.site-header nav>a[href="#releases"]{display:none}}

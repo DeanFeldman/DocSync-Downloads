@@ -1,0 +1,89 @@
+[
+  {
+    "tag_name": "v1.20.0",
+    "name": "DocSync v1.20.0",
+    "published_at": "2026-12-09T06:55:23Z",
+    "body": "# DocSync v1.20.0\r\n\r\n## Tasks for each document set\r\n\r\n- Open **Tasks** beside **Delete set** to track work without leaving your document workspace.\r\n- Create and edit task titles and descriptions. Organise tasks using your own groups; one task can belong to multiple groups.\r\n- Mark each assigned group complete separately. Progress shows how many groups are finished, and the task archives automatically once all its groups are complete.\r\n- Reopen a task by unchecking a group. Adding a new group starts it unfinished and reopens an archived task. Tasks without groups keep a single completion checkbox.\r\n- Filter by group or Active/Archived status, switch between flat and grouped views, and sort by creation date or title. Newest tasks appear first by default.\r\n- Rename or remove groups without deleting their tasks. Retained groups keep their completion progress.\r\n\r\n## Saved locally\r\n\r\n- Tasks and group progress are saved with the document set, survive restarts and are included in workspace ZIP backups.\r\n- Existing workspaces are backed up before the schema upgrade. Existing archived tasks remain archived with all assigned groups marked complete.\r\n- This release upgrades workspaces to schema 13. Older DocSync releases cannot open an upgraded workspace; keep the migration backup if you need to return to an older release.\r\n- Task tracking does not modify document contents or change matching-file editing.\r\n\r\nFor new installations, follow the [Windows setup guide](https://github.com/DeanFeldman/DocSync-Downloads/blob/main/docs/local-onlyoffice-windows.md). Existing installations retain their saved local workspaces.\r\n\n",
+    "assets": [
+      {
+        "name": "DocSync-Setup-1.20.0.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.20.0/DocSync-Setup-1.20.0.exe",
+        "updated_at": "2026-12-09T06:55:22Z",
+        "size": 127038332
+      },
+      {
+        "name": "DocSync-Setup-latest.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.20.0/DocSync-Setup-latest.exe",
+        "updated_at": "2026-12-09T06:55:21Z",
+        "size": 127038332
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.20.0/SHA256SUMS.txt",
+        "updated_at": "2026-12-09T06:55:16Z",
+        "size": 184
+      }
+    ]
+  },
+  {
+    "tag_name": "v1.19.0",
+    "name": "DocSync v1.19.0",
+    "published_at": "2026-12-08T15:20:02Z",
+    "body": "# DocSync v1.19.0\r\n\r\n## Compare wording before editing\r\n\r\n- The new **Differences** panel shows differing words, numbers and punctuation across the saved files in a document set as soon as you open a file.\r\n- See which files contain each alternative, which files match, and where paragraphs are missing. Spacing-only differences are ignored.\r\n- Use **Go to paragraph** to select a unique matching passage in ONLYOFFICE. Navigation supports numbered and bulleted items and table text without changing the document. Repeated or changed text may need manual navigation.\r\n- Collapse or expand the panel using the arrow on its edge. Hiding it keeps the editor open and preserves your work.\r\n- Comparisons use saved versions and refresh after saving; use **Refresh** to check saved changes made elsewhere. Highlights appear in the comparison panel.\r\n\r\n## Matching-file saves\r\n\r\n- Improved matching-file updates for paragraph edits, additions and deletions, lists, direct formatting and fonts.\r\n- Improved handling of shared table edits. Tables containing file-specific text still require review before deletion in other files.\r\n- Save progress and results identify updated documents and explain skipped updates. Different wording or structure can still prevent an automatic update; check the results after saving.\r\n- Added recovery guidance for ONLYOFFICE save failures.\r\n\r\n## Workspace and interface improvements\r\n\r\n- Rename document sets directly from their name and manage saved workspaces through consolidated actions.\r\n- Create and name separate local workspaces. Existing document sets and versions remain available.\r\n- Retained the Appearance controls, import/export icons, file renaming and local backup/import workflow.\r\n\r\n## Windows installer\r\n\r\n- Added installer checks for unexpected development files, private workspace data and credentials, plus clean-install and installed-backend checks before publication.\r\n- Removed an unused PDF mapping component and its dependency. Editing remains in ONLYOFFICE.\r\n\r\nInstall the update and open DocSync normally. After initial setup, DocSync starts or reuses the configured local ONLYOFFICE Docs service. For a new computer, follow the [Windows setup guide](https://github.com/DeanFeldman/DocSync-Downloads/blob/main/docs/local-onlyoffice-windows.md).\r\n\n",
+    "assets": [
+      {
+        "name": "DocSync-Setup-1.19.0.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.19.0/DocSync-Setup-1.19.0.exe",
+        "updated_at": "2026-12-08T15:20:01Z",
+        "size": 127026297
+      },
+      {
+        "name": "DocSync-Setup-latest.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.19.0/DocSync-Setup-latest.exe",
+        "updated_at": "2026-12-08T15:20:01Z",
+        "size": 127026297
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.19.0/SHA256SUMS.txt",
+        "updated_at": "2026-12-08T15:19:57Z",
+        "size": 184
+      }
+    ]
+  },
+  {
+    "tag_name": "v1.18.1",
+    "name": "DocSync v1.18.1",
+    "published_at": "2026-11-29T07:04:55Z",
+    "body": "# DocSync v1.18.1\r\n\r\n- Launch DocSync from the normal Windows shortcut. After initial setup, DocSync starts or reuses the local ONLYOFFICE Docs service automatically.\r\n- The editor shows progress while the local service starts and offers a setup guide and retry if it cannot connect.\r\n\r\nIf ONLYOFFICE Docs is already configured on this computer, open DocSync as usual after installing the update. For a new machine, follow the [Windows setup guide](https://github.com/DeanFeldman/DocSync-Downloads/blob/main/docs/local-onlyoffice-windows.md).\r\n\n",
+    "assets": [
+      {
+        "name": "DocSync-Setup-1.18.1.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.18.1/DocSync-Setup-1.18.1.exe",
+        "updated_at": "2026-11-29T07:04:54Z",
+        "size": 142586152
+      },
+      {
+        "name": "DocSync-Setup-latest.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.18.1/DocSync-Setup-latest.exe",
+        "updated_at": "2026-11-29T07:04:54Z",
+        "size": 142586152
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.18.1/SHA256SUMS.txt",
+        "updated_at": "2026-11-29T07:04:49Z",
+        "size": 184
+      }
+    ]
+  }
+]
