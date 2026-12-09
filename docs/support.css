@@ -16,7 +16,20 @@
 .support-hero .lead{color:#e1e9f4;margin:0;line-height:1.6}
 .support-hero .status-dot{background:#76d6c8}
 .support-panel{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,28px);min-width:0}
-.auth-panel,#recovery{max-width:480px;margin-inline:auto!important}
+.auth-dialog{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);box-shadow:0 20px 70px #18223533;overflow:auto}
+.auth-dialog::backdrop{background:#18223566}
+.auth-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.auth-dialog-header h2{font-size:22px;line-height:1.3;letter-spacing:-.5px;margin:0;color:var(--gold)}
+#main .auth-dialog-header button{margin:0;padding:7px 10px;font-size:12px}
+.auth-panel>p{font-size:14px;color:var(--muted);line-height:1.5;margin:12px 0}
+#main .google-sign-in{width:100%;margin:0;padding:11px 15px}
+.auth-panel .auth-divider{display:flex;align-items:center;gap:12px;font-size:12px;margin:14px 0;color:var(--muted)}
+.auth-divider::before,.auth-divider::after{content:'';height:1px;background:var(--line);flex:1}
+#main .auth-dialog form{gap:8px;margin:16px 0 0}
+#main .auth-dialog label{margin:0 0 4px}
+#main .auth-dialog form button{margin:0}
+#auth-notice{font-size:13px;line-height:1.5;padding:10px;background:#e6f4f1;border-radius:7px}
+#auth-notice[data-kind="error"]{background:#fff1f1;color:#9b2531}
 .forum-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .forum-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:20px;align-items:start}
 .forum-layout:has(#composer[hidden]){grid-template-columns:minmax(0,1fr)}

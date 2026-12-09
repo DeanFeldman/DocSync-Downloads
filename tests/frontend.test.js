@@ -9,9 +9,12 @@ const html=await readFile('docs/support.html','utf8');
 const testPassword='a'.repeat(12),publicKey=['sb','publishable','example'].join('_');
 const one='00000000-0000-0000-0000-000000000001',two='00000000-0000-0000-0000-000000000002';
 const thread={id:one,author:two,title:'Help <script>alert(1)</script>',body:'<img src=x onerror=alert(1)>',status:'Open',created_at:'2026-12-09T10:00:00Z',activity_at:'2026-12-09T10:00:00Z',category:'Sync',version:'1.20.0'};
-function fixture(){
+function fixture(options={}){
  const dom=new JSDOM(html,{url:'https://example.test/DocSync-Downloads/support.html'});
  const {window}=dom,document=window.document;
+ // jsdom has no native dialog implementation; exercise the app's event wiring.
+ window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+ window.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new window.Event('close'));};
  window.HTMLElement.prototype.scrollIntoView=()=>{};
  let onAuth;
  const calls=[];
@@ -30,7 +33,7 @@ function fixture(){
   emitAuth(event,value){onAuth(event,value);},
   auth:{onAuthStateChange(fn){onAuth=fn;return{data:{subscription:{unsubscribe(){}}}};},signOut:async()=>{onAuth('SIGNED_OUT',null);return{data:{}};}}
  };
- const app=mountSupport(document,window,api);
+ const app=mountSupport(document,window,api,options);
  return{window,document,api,app,calls,$:id=>document.getElementById(id)};
 }
 const user=id=>({user:{id}});
@@ -46,6 +49,44 @@ test('search escapes literal wildcards and preserves PostgREST quoted values',as
  const f=fixture();f.$('search').value='a%,body.eq.secret_"';await f.app.list();
  const filter=f.calls[0].filters.find(x=>x[0]==='or')[1];
  assert.equal(filter,'title.ilike.'+JSON.stringify('%a\\%,body.eq.secret\\_"%')+',body.ilike.'+JSON.stringify('%a\\%,body.eq.secret\\_"%'));
+});
+test('sign-in stays out of the page until requested; close, backdrop and Escape dismiss it',async()=>{
+ const f=fixture();await f.app.init();await f.app.session(null);
+ const dialog=f.$('auth-dialog');
+ assert.equal(dialog.open,false);assert.equal(f.$('sign-in').hidden,false);assert.equal(f.$('forum').hidden,false);
+ f.$('sign-in').click();assert.equal(dialog.open,true);assert.equal(f.document.activeElement,f.$('email'));
+ f.$('password').value=testPassword;f.$('auth-close').click();assert.equal(dialog.open,false);assert.equal(f.$('password').value,'');
+ f.$('sign-in').click();dialog.getBoundingClientRect=()=>({left:20,top:20,right:420,bottom:500});
+ dialog.dispatchEvent(new f.window.MouseEvent('click',{clientX:100,clientY:100,bubbles:true}));assert.equal(dialog.open,true);
+ dialog.dispatchEvent(new f.window.MouseEvent('click',{clientX:5,clientY:5,bubbles:true}));assert.equal(dialog.open,false);
+ f.$('sign-in').click();dialog.dispatchEvent(new f.window.Event('cancel',{cancelable:true}));assert.equal(dialog.open,false);
+});
+test('reply opens the same dialog; successful login closes it and errors appear inside it',async()=>{
+ const f=fixture();await f.app.init();await f.app.session(null);await f.app.openThread(one);
+ [...f.$('detail').querySelectorAll('button')].find(button=>button.textContent==='Sign in to reply').click();
+ assert.equal(f.$('auth-dialog').open,true);
+ f.api.auth.signInWithPassword=async()=>({error:{message:'Check your email and password.'}});
+ await f.$('login').onsubmit({preventDefault(){},currentTarget:f.$('login')});
+ assert.equal(f.$('auth-dialog').open,true);assert.match(f.$('auth-notice').textContent,/Check your email/);
+ await f.app.session(user(one));assert.equal(f.$('auth-dialog').open,false);assert.equal(f.$('sign-in').hidden,true);
+});
+test('Google sign-in needs no password and returns only to the intended local discussion',async()=>{
+ const f=fixture();await f.app.init();await f.app.session(null);
+ f.window.history.replaceState(null,'',`?thread=${one}&code=old-code&error=old-error&next=https://evil.example`);
+ let request;f.api.auth.signInWithOAuth=async args=>{request=args;return{data:{}};};
+ f.$('sign-in').click();f.$('password').value=testPassword;
+ await f.$('google-sign-in').onclick({preventDefault(){},currentTarget:f.$('google-sign-in')});
+ assert.deepEqual(request,{provider:'google',options:{redirectTo:`https://example.test/DocSync-Downloads/support.html?thread=${one}`}});
+ assert.equal(f.$('password').value,'');assert.equal(f.$('google-sign-in').disabled,false);
+});
+test('Google errors remain in the popup; a cancelled callback is understandable',async()=>{
+ const f=fixture();await f.app.init();await f.app.session(null);f.$('sign-in').click();
+ f.api.auth.signInWithOAuth=async()=>({error:{message:'Google is temporarily unavailable.'}});
+ await f.$('google-sign-in').onclick({preventDefault(){},currentTarget:f.$('google-sign-in')});
+ assert.equal(f.$('auth-dialog').open,true);assert.match(f.$('auth-notice').textContent,/Google is temporarily unavailable/);
+ const cancelled=fixture({authError:'Sign-in was cancelled or could not finish. Please try again.'});
+ await cancelled.app.init();await cancelled.app.session(null);
+ assert.equal(cancelled.$('auth-dialog').open,true);assert.match(cancelled.$('auth-notice').textContent,/cancelled/);
 });
 test('older discussions can be loaded beyond the first page',async()=>{
  const f=fixture();f.api.rows=Array.from({length:21},(_,i)=>({...thread,title:'Thread '+i}));
