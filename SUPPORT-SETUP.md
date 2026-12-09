@@ -18,7 +18,7 @@ Use a dedicated Supabase project to isolate support accounts from DocSync docume
 
 Anyone can read threads and replies, including without an account. Signed-in users can reply to open/answered threads. Email addresses are not displayed; authors use pseudonymous IDs. No ordinary-user editing or deletion; administrators can remove posts and resolve/reopen threads. Account deletion is handled by administrators in Supabase Auth and cascades to authored threads (including their replies) and authored replies. Explain this to users before launch. Retention is indefinite until deletion; establish a published retention and removal process before launch. Drafts are stored in the current browser tab's session storage, scoped by user. Do not post confidential content.
 
-Basic database posting limits are five threads per hour and five replies per minute per account. Enable Auth abuse controls separately. The existing GitHub support route remains a fallback during setup. No document uploads or telemetry.
+Basic database posting limits are five threads per hour and five replies per minute per account. Enable Auth abuse controls separately. Website support stays on the branded Support page; the old GitHub issue form was removed at the user's request. No document uploads or telemetry.
 
 This implementation requires live integration testing; the repository changes alone do not provision Supabase or verify production security.
 
@@ -50,6 +50,6 @@ Verify a real Google account can consent, return to the intended discussion, pos
 - [ ] Confirm production SMTP, email confirmation, exact redirect allowlist and Auth rate limits.
 - [ ] Exercise the published forum with two ordinary accounts and an administrator, including recovery and mobile keyboard navigation.
 - [ ] Confirm hosted backup retention, owner and a recovery drill.
-- [ ] Remove the temporary GitHub fallback only after the hosted forum passes these checks; then close #93.
+- [x] Remove the temporary GitHub support link at the user's request. The other production verification items above still apply before closing #93.
 
 Existing installations: run `supabase/public-read.sql` once to enable guest reading. Fresh installations already include the policies. Review existing posts for private content before enabling public access.
