@@ -70,7 +70,7 @@ async function list(append=false){
   const card=post(t.title,t.body.slice(0,180),t.status+' · '+author(t.author)+' · '+new Date(t.created_at).toLocaleString());
   const status=el('span',t.status);status.className='support-status';card.prepend(status);card.append(button('View thread',()=>openThread(t.id,true)));$('threads').append(card);
  }
- if(!rows.length)$('threads').append(el('p','No matching threads.'));
+ if(!rows.length&&!append)$('threads').append(el('p',term||$('filter').value!=='All'||(user&&$('mine').checked)?'No discussions match these filters.':'No discussions yet. Read the example Q&As below or ask a question.'));
  offset=start+Math.min(pageSize,rows.length);$('load-more').hidden=rows.length<=pageSize;
 }
 async function openThread(id,focus=false){

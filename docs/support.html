@@ -50,7 +50,17 @@
     <label>Status<select id="filter"><option>All</option><option>Open</option><option>Answered</option><option>Resolved</option></select></label>
     <label>Order<select id="order"><option value="activity_at">Recent activity</option><option value="created_at">Newest</option></select></label>
     <button class="secondary" id="refresh">Refresh</button></div><label class="mine" id="mine-label" hidden><input type="checkbox" id="mine"> My threads only</label>
-    <div id="threads" aria-live="polite"></div><button class="secondary" id="load-more" type="button" hidden>Load more discussions</button></div>
+    <div id="threads" aria-live="polite"></div><button class="secondary" id="load-more" type="button" hidden>Load more discussions</button>
+    <section class="example-qa" aria-labelledby="example-qa-title">
+      <h3 id="example-qa-title">Example questions and answers</h3>
+      <p class="small">Getting-started answers from DocSync. Sign in to ask your own question.</p>
+      <details open><summary>How do I start with my Word documents?</summary><p>Create a named document set and choose 2–20 related DOCX files. Open a document, make a small edit and save. Choose <strong>Matching files</strong> to share eligible changes, then check the save results and the other documents. <a href="setup.html#first-set">See the first-save walkthrough.</a></p></details>
+      <details><summary>I changed a paragraph. Why did another file stay the same?</summary><p>DocSync updates eligible matching wording. Different wording, repeated matches or a different table structure can cause an edit to be skipped. Read the save results for that file, compare its wording and check that <strong>Matching files</strong> was selected. File-specific table deletions need your approval.</p></details>
+      <details><summary>Can I change just one file?</summary><p>Yes. Choose <strong>This file only</strong> before saving a change that belongs to that document. Choose <strong>Matching files</strong> again when you want to share eligible changes across the set.</p></details>
+      <details><summary>Where are my files, and how do I back them up?</summary><p>Your documents and version history stay on your device. In DocSync, open <strong>Local data</strong> and export a workspace ZIP. Keep a backup before making major changes. You can import the ZIP on another device; automatic multi-device sync is not included.</p></details>
+      <details><summary>The local ONLYOFFICE editor is unavailable. What should I check?</summary><p>The editor needs the local ONLYOFFICE Docs service. Complete the one-time Windows setup, check that the service is running, then try opening the document again. <a href="setup.html">Follow the setup and troubleshooting guide.</a></p></details>
+      <details><summary>What should I include in a support question?</summary><p>Include your DocSync version, what you did, what you expected and what happened instead. Describe whether it affected text, numbering or a table. Questions and replies are public, so leave out confidential document content, credentials and contact details.</p></details>
+    </section></div>
     <section id="detail" hidden></section></div></div>
   </section>
   <p class="support-footer"><a href="setup.html">Setup and troubleshooting guide</a> · <a href="https://github.com/DeanFeldman/DocSync-Downloads/issues/new?title=DocSync%20support">Existing public support form</a></p>

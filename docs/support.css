@@ -32,6 +32,11 @@
 #auth-notice[data-kind="error"]{background:#fff1f1;color:#9b2531}
 .forum-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 .forum-toolbar h2{line-height:1.3;padding-bottom:4px}
+.example-qa{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.example-qa h3{font-size:19px;line-height:1.4;margin:0 0 8px;color:var(--gold)}
+.example-qa details{border-bottom:1px solid var(--line);padding:14px 0}
+.example-qa summary{font-size:14px;line-height:1.6;color:var(--gold)}
+.example-qa details p{font-size:14px;line-height:1.7;margin:10px 0 0;color:var(--ink)}
 .forum-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:20px;align-items:start}
 .forum-layout:has(#composer[hidden]){grid-template-columns:minmax(0,1fr)}
 #notice[data-kind="error"]{background:#fff1f1;color:#9b2531;border:1px solid #efc7cc}
