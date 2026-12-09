@@ -19,3 +19,11 @@
 .release-history-card details{border-top:1px solid var(--line);padding-top:12px}.release-history-card summary{font-size:13px;color:#173b68}.release-notes{font-size:13px;color:var(--muted);line-height:1.8}.release-notes h4{font-size:14px;color:var(--ink);margin-bottom:8px}.release-notes li{margin-bottom:6px}
 .download-card .release-date{margin-top:7px}
 @media(max-width:760px){.release-history-header{flex-wrap:wrap}.release-history-card{padding:18px}.release-history h2{font-size:28px}.site-header nav>a[href="#releases"]{display:none}}
+
+/* Keep page navigation available and leave anchor targets below it. */
+.site-header{position:sticky;top:0;z-index:30;box-shadow:0 6px 20px rgba(25,42,68,.06)}
+html{scroll-padding-top:94px}.skip-link:focus{z-index:50}
+.site-header a[aria-current="page"]{color:var(--teal);text-decoration:underline}
+.release-history h1{font-size:38px;line-height:1.2;letter-spacing:-1px;margin:0;color:#173b68}
+@media(max-width:760px){.site-header nav>a[href="releases.html"]{display:inline}.site-header nav{gap:12px}.release-history h1{font-size:30px}.site-header .nav-download{padding:8px 10px}html{scroll-padding-top:100px}}
+@media(max-width:400px){.site-header .brand{font-size:20px}.site-header nav{gap:9px}.site-header nav>a[href="setup.html"]{display:inline}.site-header nav .nav-download{display:none}}

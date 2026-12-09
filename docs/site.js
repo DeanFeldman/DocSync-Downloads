@@ -73,22 +73,23 @@ function showReleases(releases) {
   document.querySelectorAll('[data-version]').forEach(node => { node.textContent = latest.tag_name + ' · Stable'; });
   document.querySelectorAll('[data-release-date]').forEach(node => { node.textContent = 'Released ' + releaseDate(latest.published_at) + ' · Updated ' + releaseDate(latest.updated); });
   document.querySelectorAll('[data-download]').forEach(node => { node.href = releaseBase + 'download/' + latest.tag_name + '/' + latest.installer.name; });
-  document.querySelectorAll('[data-release]').forEach(node => { node.href = releaseBase + 'tag/' + latest.tag_name; });
+  document.querySelectorAll('[data-release]').forEach(node => { node.href = 'releases.html#' + latest.tag_name; });
   document.querySelectorAll('[data-checksum]').forEach(node => { node.href = releaseBase + 'download/' + latest.tag_name + '/' + latest.checksum.name; });
   const history = document.querySelector('[data-release-history]');
   if (!history) return;
   history.replaceChildren();
   for (const [index, release] of sorted.entries()) {
-    const card = element('article', '', 'release-history-card');
+    const card = element('article', '', 'release-history-card'); card.id = release.tag_name;
     const header = element('div', '', 'release-history-header');
     const title = element('div'); title.append(element('h3', 'DocSync ' + release.tag_name));
     title.append(element('p', 'Released ' + releaseDate(release.published_at) + ' · Updated ' + releaseDate(release.updated), 'release-date'));
     header.append(title, element('span', index === 0 ? 'Latest stable' : 'Previous release', 'release-badge'));
     const links = element('div', '', 'release-history-links');
     const download = releaseLink('Download ' + release.tag_name, release, release.installer.name); download.className = 'button primary';
-    links.append(download, releaseLink('Checksums', release, release.checksum.name), releaseLink('View on GitHub', release));
-    const details = element('details'); details.append(element('summary', 'Release notes'), releaseNotes(release.body));
+    links.append(download, releaseLink('Checksums', release, release.checksum.name));
+    const details = element('details'); details.open = location.hash === '#' + release.tag_name; details.append(element('summary', 'Release notes'), releaseNotes(release.body));
     card.append(header, links, details); history.append(card);
+    if (location.hash === '#' + release.tag_name) card.scrollIntoView();
   }
 }
 
