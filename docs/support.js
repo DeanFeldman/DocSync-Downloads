@@ -14,6 +14,6 @@ async function start() {
 }
 start().catch(()=>{
  const notice=document.getElementById('notice');
- notice.textContent='Support is temporarily unavailable. Please try again later or use the existing support form below.';
+ notice.textContent='Support is temporarily unavailable. Please try again later or check the setup and troubleshooting guide below.';
  notice.dataset.kind='error';
 });
