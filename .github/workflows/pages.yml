@@ -19,29 +19,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Generate public support configuration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build support client and public configuration
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-        run: |
-          python - <<'PY'
-          import os, json, re
-          from pathlib import Path
-          url = os.environ.get("SUPABASE_URL", "").strip()
-          key = os.environ.get("SUPABASE_KEY", "").strip()
-          if not re.fullmatch(r"https://[a-z0-9-]+\.supabase\.co", url):
-              raise SystemExit("Missing or invalid Supabase project URL")
-          if not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", key):
-              raise SystemExit("SUPABASE_KEY must be a publishable key, not a secret or service role key")
-          Path("docs/support-config.js").write_text(
-              "export const SUPABASE_URL=" + json.dumps(url) + ";\n"
-              "export const SUPABASE_KEY=" + json.dumps(key) + ";\n",
-              encoding="utf-8"
-          )
-          PY
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+          name: docsync-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: docsync-pages-${{ github.run_id }}-${{ github.run_attempt }}

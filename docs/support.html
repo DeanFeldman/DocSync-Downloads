@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
   <title>Support — DocSync</title>
   <link rel="icon" href="icon.ico" type="image/x-icon">
   <link rel="stylesheet" href="site.css?v=6">
@@ -13,7 +15,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="./">DocSync</a>
-    <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a><a href="setup.html">Setup guide</a><a href="releases.html">Releases</a><a class="nav-download" href="./#download">Get DocSync</a></nav>
+    <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a><a href="setup.html">Setup guide</a><a href="releases.html">Releases</a><a href="support.html" aria-current="page">Support</a><a class="nav-download" href="./#download">Get DocSync</a></nav>
   </header>
   <main class="support-shell wrap" id="main">
   <div class="support-hero"><p class="eyebrow"><span class="status-dot"></span>DOCSYNC COMMUNITY</p><h1>How can we help?</h1>
@@ -37,12 +39,12 @@
       <label>App version<input name="version" maxlength="80"></label>
       <label>Category<select name="category"><option>Other</option><option>Installation</option><option>Editing</option><option>Sync</option></select></label>
       <button>Create thread</button>
-    </form><p class="small">Need account or data removal? Contact the support team through the fallback support route below without posting private information.</p></aside><div class="support-panel discussions"><h2>Discussions</h2><div class="filters">
+    </form><details class="small"><summary>Privacy and account removal</summary><p>Discussions are public and remain available until removed. Email addresses are never shown. Use the account that posted the discussion to request removal; do not include private contact details. Administrators can remove posts and accounts. Removing an account also removes its discussions and their replies.</p><p>Unsent drafts stay in this browser tab and are separate for each account. Close the tab to clear them on a shared device.</p></details></aside><div class="support-panel discussions"><div id="discussion-list"><h2>Discussions</h2><div class="filters">
     <label>Search titles and descriptions<input id="search" type="search"></label>
     <label>Status<select id="filter"><option>All</option><option>Open</option><option>Answered</option><option>Resolved</option></select></label>
     <label>Order<select id="order"><option value="activity_at">Recent activity</option><option value="created_at">Newest</option></select></label>
     <button class="secondary" id="refresh">Refresh</button></div><label class="mine" id="mine-label" hidden><input type="checkbox" id="mine"> My threads only</label>
-    <div id="threads"></div>
+    <div id="threads" aria-live="polite"></div><button class="secondary" id="load-more" type="button" hidden>Load more discussions</button></div>
     <section id="detail" hidden></section></div></div>
   </section>
   <p class="support-footer"><a href="setup.html">Setup and troubleshooting guide</a> · <a href="https://github.com/DeanFeldman/DocSync-Downloads/issues/new?title=DocSync%20support">Existing public support form</a></p>
