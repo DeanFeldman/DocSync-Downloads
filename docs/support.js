@@ -1,7 +1,7 @@
 import {SUPABASE_URL,SUPABASE_KEY} from './support-config.js';
 const $=id=>document.getElementById(id);
 const notice=msg=>$('notice').textContent=msg;
-const redirect=location.origin+location.pathname+location.search;
+const redirect=()=>location.origin+location.pathname+location.search;
 let db,user,admin=false,recovering=false,current=null,epoch=0,listEpoch=0,detailEpoch=0;
 const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
 const check=r=>{if(r.error)throw r.error;return r.data;};
@@ -28,7 +28,7 @@ async function list(){
  const token=epoch,request=++listEpoch;
  $('threads').setAttribute('aria-busy','true');
  let q=db.from('support_threads').select('*').order($('order').value,{ascending:false}).limit(100);
- if($('mine').checked)q=q.eq('author',user.id);
+ if(user&&$('mine').checked)q=q.eq('author',user.id);
  if($('filter').value!=='All')q=q.eq('status',$('filter').value);
  const term=$('search').value.trim();
  if(term)q=q.or('title.ilike.'+JSON.stringify('%'+term+'%')+',body.ilike.'+JSON.stringify('%'+term+'%'));
@@ -60,7 +60,8 @@ async function openThread(id,focus=false){
   detail.append(card);
  }
  if(t.status==='Resolved')detail.append(el('p','This discussion is resolved. An administrator can reopen it if needed.'));
- if(t.status!=='Resolved'){
+ if(!user&&t.status!=='Resolved')detail.append(el('p','Sign in above to reply to this discussion.'));
+ if(user&&t.status!=='Resolved'){
   const form=el('form',''),label=el('label','Reply'),area=el('textarea',''),submit=el('button','Post reply');
   area.name='body';area.required=true;area.maxLength=10000;label.append(area);form.append(label,submit);
   const key='support-reply-'+user.id+'-'+id;draft(form,key);
@@ -74,7 +75,8 @@ async function session(s){
  $('auth').hidden=!!user||recovering;$('forum').hidden=true;$('recovery').hidden=!recovering;
  $('detail').hidden=true;$('detail').replaceChildren();$('threads').replaceChildren();
  if(recovering){notice('Choose a new password.');return;}
- if(!user){notice('Sign in to view and create support threads.');return;}
+ $('composer').hidden=!user;$('logout').hidden=!user;$('mine-label').hidden=!user;
+ if(!user){$('forum').hidden=false;notice('Browse public discussions or sign in to post.');await list();const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);return;}
  admin=check(await db.rpc('support_is_admin'));if(token!==epoch)return;
  $('forum').hidden=false;notice(admin?'Signed in as administrator.':'Signed in.');
  const form=$('new-thread');form.reset();
@@ -87,8 +89,8 @@ async function init(){
  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');
  db=createClient(SUPABASE_URL,SUPABASE_KEY);
  $('login').onsubmit=run(async()=>{check(await db.auth.signInWithPassword({email:$('email').value,password:$('password').value}));$('password').value='';});
- $('register').onclick=run(async()=>{if(!$('login').reportValidity())return;check(await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:redirect}}));$('password').value='';notice('Check your email to confirm your account.');});
- $('reset').onclick=run(async()=>{if(!$('email').reportValidity()||!$('email').value)return notice('Enter your email address.');check(await db.auth.resetPasswordForEmail($('email').value,{redirectTo:redirect}));notice('If the account exists, a recovery email will be sent.');});
+ $('register').onclick=run(async()=>{if(!$('login').reportValidity())return;check(await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:redirect()}}));$('password').value='';notice('Check your email to confirm your account.');});
+ $('reset').onclick=run(async()=>{if(!$('email').reportValidity()||!$('email').value)return notice('Enter your email address.');check(await db.auth.resetPasswordForEmail($('email').value,{redirectTo:redirect()}));notice('If the account exists, a recovery email will be sent.');});
  $('recovery').onsubmit=run(async()=>{check(await db.auth.updateUser({password:$('new-password').value}));$('new-password').value='';recovering=false;await session(check(await db.auth.getSession()).session);});
  $('logout').onclick=run(async()=>{check(await db.auth.signOut());});
  const form=$('new-thread');
