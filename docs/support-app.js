@@ -1,11 +1,29 @@
-export function mountSupport(document,window,db) {
+export function mountSupport(document,window,db,{authError=''}={}) {
 const {location,history,sessionStorage}=window;
 const $=id=>document.getElementById(id);
-const notice=(msg,error=false)=>{$('notice').textContent=msg;$('notice').dataset.kind=error?'error':'info';};
-const redirect=()=>location.origin+location.pathname+location.search;
+const notice=(msg,error=false)=>{
+ $('notice').textContent=msg;$('notice').dataset.kind=error?'error':'info';
+ if($('auth-dialog').open){$('auth-notice').hidden=false;$('auth-notice').textContent=msg;$('auth-notice').dataset.kind=error?'error':'info';}
+};
+const redirect=()=>{
+ const url=new URL(location.origin+location.pathname);
+ const thread=new URL(location.href).searchParams.get('thread');
+ if(thread&&/^[0-9a-f-]{36}$/i.test(thread))url.searchParams.set('thread',thread);
+ return url.href;
+};
 let user,admin=false,recovering=false,current=null,epoch=0,listEpoch=0,detailEpoch=0,offset=0;
 const pageSize=20;
 const pending=new WeakSet();
+function openAuth(){
+ $('auth-title').textContent=recovering?'Reset your password':'Sign in to DocSync';
+ $('auth-notice').hidden=true;
+ if(!$('auth-dialog').open)$('auth-dialog').showModal();
+ $(recovering?'new-password':'email').focus();
+}
+function closeAuth(){
+ $('password').value='';$('new-password').value='';
+ $('auth-dialog').close();
+}
 const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
 const check=r=>{if(r.error)throw r.error;return r.data;};
 const run=fn=>async e=>{
@@ -19,6 +37,7 @@ const run=fn=>async e=>{
  try{await fn(e);}catch(err){
   if(err.status===401||err.code==='PGRST301'){
    await session(null).catch(()=>{});
+   openAuth();
    notice('Your session expired. Sign in again. Your draft is kept in this tab.',true);
   }else notice(/fetch|network/i.test(err.message)?'Could not connect. Check your connection and try again. Your draft is kept.':err.message||'Something went wrong. Please try again.',true);
  }
@@ -76,7 +95,7 @@ async function openThread(id,focus=false){
   detail.append(card);
  }
  if(t.status==='Resolved')detail.append(el('p','This discussion is resolved. An administrator can reopen it if needed.'));
- if(!user&&t.status!=='Resolved')detail.append(el('p','Sign in above to reply to this discussion.'));
+ if(!user&&t.status!=='Resolved')detail.append(button('Sign in to reply',openAuth));
  if(user&&t.status!=='Resolved'){
   const form=el('form',''),label=el('label','Reply'),area=el('textarea',''),submit=el('button','Post reply');
   area.name='body';area.required=true;area.maxLength=10000;label.append(area);form.append(label,submit);
@@ -88,11 +107,12 @@ async function openThread(id,focus=false){
 async function session(s){
  const token=++epoch;user=s?.user;admin=false;listEpoch++;detailEpoch++;
  if(!user)recovering=false;
- $('auth').hidden=!!user||recovering;$('forum').hidden=true;$('recovery').hidden=!recovering;
+ $('auth').hidden=!!user||recovering;$('forum').hidden=true;$('recovery').hidden=!recovering;$('sign-in').hidden=!!user||recovering;
+ if(user&&!recovering)closeAuth();
  $('detail').hidden=true;$('detail').replaceChildren();$('threads').replaceChildren();$('discussion-list').hidden=false;$('new-thread').reset();$('password').value='';
- if(recovering){$('composer').hidden=true;$('logout').hidden=false;notice('Choose a new password.');return;}
+ if(recovering){$('composer').hidden=true;$('logout').hidden=false;$('forum').hidden=false;openAuth();notice('Choose a new password.');await list();return;}
  $('composer').hidden=!user;$('logout').hidden=!user;$('mine-label').hidden=!user;
- if(!user){$('mine').checked=false;$('forum').hidden=false;notice('Browse public discussions or sign in to post.');await list();if(token!==epoch)return;const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);return;}
+ if(!user){$('mine').checked=false;$('forum').hidden=false;notice('Browse public discussions or sign in to post.');if(authError){openAuth();notice(authError,true);authError='';}await list();if(token!==epoch)return;const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);return;}
  const isAdmin=check(await db.rpc('support_is_admin'));if(token!==epoch)return;admin=isAdmin;
  $('forum').hidden=false;notice(admin?'Signed in as administrator.':'Signed in.');
  const form=$('new-thread');form.reset();
@@ -101,6 +121,19 @@ async function session(s){
  await list();if(token!==epoch)return;const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);
 }
 async function init(){
+ $('google-sign-in').onclick=run(async()=>{
+  $('password').value='';
+  check(await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect()}}));
+ });
+ $('sign-in').onclick=openAuth;
+ $('auth-close').onclick=closeAuth;
+ $('auth-dialog').addEventListener('cancel',event=>{event.preventDefault();closeAuth();});
+ $('auth-dialog').addEventListener('close',()=>{$('password').value='';$('new-password').value='';});
+ $('auth-dialog').addEventListener('click',event=>{
+  if(event.target!==$('auth-dialog'))return;
+  const bounds=$('auth-dialog').getBoundingClientRect();
+  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)closeAuth();
+ });
  $('login').onsubmit=run(async()=>{check(await db.auth.signInWithPassword({email:$('email').value,password:$('password').value}));$('password').value='';});
  $('register').onclick=run(async()=>{if(!$('login').reportValidity())return;check(await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:redirect()}}));$('password').value='';notice('Check your email to confirm your account.');});
  $('reset').onclick=run(async()=>{if(!$('email').reportValidity()||!$('email').value)return notice('Enter your email address.');check(await db.auth.resetPasswordForEmail($('email').value,{redirectTo:redirect()}));notice('If the account exists, a recovery email will be sent.');});

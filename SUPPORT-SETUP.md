@@ -34,6 +34,14 @@ Local tests execute the actual SQL in an isolated PostgreSQL engine with separat
 
 Before public launch record the selected Supabase plan's actual cost and backup/export retention. Keep an encrypted, access-controlled database backup including Auth users, support tables, functions, policies and administrator membership; never place backups in this public repository. Test restore into a separate project and verify account login, author/reply relationships and row-level permissions before directing clients to a restored instance. Record who performs backups and handles removal requests. Removing an Auth account cascades through its threads and replies; check ownership using the signed-in request's author UUID before removal. The local snapshot test checks structural recovery only, not the hosted backup schedule or SMTP.
 
+## Google sign-in
+
+The compact sign-in dialog supports **Continue with Google** through Supabase's PKCE OAuth flow. The frontend contains no Google client secret and requests no access to Drive documents. It returns to this same support page and preserves only a validated `thread` parameter; prior authorization codes, error values and arbitrary redirect parameters are not forwarded into a new login attempt. Supabase validates and exchanges the authorization response. Google authentication does not grant administrator status: role assignment remains the server-controlled `support_admins` table.
+
+Google was enabled in the hosted project's public Auth settings when checked on 9 December 2026. For a new environment, create a **Web application** OAuth client in Google Auth Platform, set its authorized redirect URI to `https://<project-ref>.supabase.co/auth/v1/callback`, and configure its client ID/secret only in Supabase Authentication > Providers > Google. Add the actual support page and its discussion redirects to the Supabase redirect allowlist. Keep nonce checks enabled. Confirm the Google consent screen's audience, branding and production publishing status; a test-only Google app may allow only listed test users.
+
+Verify a real Google account can consent, return to the intended discussion, post as an ordinary user and sign out. Also test cancellation and an existing email account. Do not assume automatic identity linking grants existing administrator privileges; inspect the authenticated user UUID and role assignment. Do not paste OAuth secrets into the website, Actions variables or test fixtures.
+
 ## #93 launch gate
 
 - [x] Local frontend and PostgreSQL authorization tests; dependency audit and bundled client.
