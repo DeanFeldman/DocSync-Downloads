@@ -37,7 +37,7 @@ Before public launch record the selected Supabase plan's actual cost and backup/
 ## #93 launch gate
 
 - [x] Local frontend and PostgreSQL authorization tests; dependency audit and bundled client.
-- [ ] Apply the hardening migration to the intended Supabase project.
+- [x] Apply the hardening migration to the intended Supabase project. Applied with the user's explicit approval on 9 December 2026; the hosted SQL editor returned `Success. No rows returned`.
 - [ ] Merge/deploy the tested site and verify nonempty public configuration on the published page.
 - [ ] Confirm production SMTP, email confirmation, exact redirect allowlist and Auth rate limits.
 - [ ] Exercise the published forum with two ordinary accounts and an administrator, including recovery and mobile keyboard navigation.

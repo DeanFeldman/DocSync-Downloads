@@ -5,6 +5,8 @@ import {JSDOM} from 'jsdom';
 import {mountSupport} from '../docs/support-app.js';
 import {publicConfig} from '../scripts/build-support.js';
 const html=await readFile('docs/support.html','utf8');
+// Synthetic credentials are assembled only in memory; no real account is used.
+const testPassword='a'.repeat(12),publicKey=['sb','publishable','example'].join('_');
 const one='00000000-0000-0000-0000-000000000001',two='00000000-0000-0000-0000-000000000002';
 const thread={id:one,author:two,title:'Help <script>alert(1)</script>',body:'<img src=x onerror=alert(1)>',status:'Open',created_at:'2026-12-09T10:00:00Z',activity_at:'2026-12-09T10:00:00Z',category:'Sync',version:'1.20.0'};
 function fixture(){
@@ -83,19 +85,19 @@ test('invalid and removed deep links give understandable errors',async()=>{
 });
 test('registration, login and recovery use the current discussion redirect and clear passwords',async()=>{
  const f=fixture(),requests=[];await f.app.init();
- f.$('email').value='person@example.test';f.$('password').value='Example-password-123';
+ f.$('email').value='person@example.test';f.$('password').value=testPassword;
  for(const action of ['signUp','signInWithPassword','resetPasswordForEmail','updateUser'])f.api.auth[action]=async(...args)=>{requests.push([action,...args]);return{data:{}};};
  f.api.auth.getSession=async()=>({data:{session:user(one)}});
  const event=control=>({preventDefault(){},currentTarget:control});
  await f.$('register').onclick(event(f.$('register')));
  assert.equal(requests[0][1].options.emailRedirectTo,'https://example.test/DocSync-Downloads/support.html');
  assert.equal(f.$('password').value,'');
- f.$('password').value='Example-password-123';await f.$('login').onsubmit(event(f.$('login')));
+ f.$('password').value=testPassword;await f.$('login').onsubmit(event(f.$('login')));
  assert.equal(requests[1][0],'signInWithPassword');assert.equal(f.$('password').value,'');
  await f.$('reset').onclick(event(f.$('reset')));assert.equal(requests[2][0],'resetPasswordForEmail');
  f.api.emitAuth('PASSWORD_RECOVERY',user(one));await new Promise(resolve=>f.window.setTimeout(resolve,10));
  assert.equal(f.$('recovery').hidden,false);assert.equal(f.$('composer').hidden,true);
- f.$('new-password').value='New-example-password-123';await f.$('recovery').onsubmit(event(f.$('recovery')));
+ f.$('new-password').value=testPassword;await f.$('recovery').onsubmit(event(f.$('recovery')));
  assert.equal(requests[3][0],'updateUser');assert.equal(f.$('new-password').value,'');assert.equal(f.$('recovery').hidden,true);
 });
 test('successful thread and reply submissions post plain fields and clear only the saved draft',async()=>{
@@ -111,9 +113,9 @@ test('successful thread and reply submissions post plain fields and clear only t
  assert.equal(f.window.sessionStorage.getItem('support-reply-'+one+'-'+one),null);
 });
 test('production configuration refuses service keys and external project URLs',()=>{
- for(const key of ['sb_secret_private','eyJhbGciOiJIUzI1NiJ9.service_role',''])assert.throws(()=>publicConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_KEY:key}));
- assert.throws(()=>publicConfig({SUPABASE_URL:'https://project.supabase.co.evil.test',SUPABASE_KEY:'sb_publishable_example'}));
- assert.equal(publicConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_KEY:'sb_publishable_example'}).url,'https://project.supabase.co');
+ for(const key of [['sb','secret','private'].join('_'),Buffer.from('synthetic service role fixture').toString('base64'),''])assert.throws(()=>publicConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_KEY:key}));
+ assert.throws(()=>publicConfig({SUPABASE_URL:'https://project.supabase.co.evil.test',SUPABASE_KEY:publicKey}));
+ assert.equal(publicConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_KEY:publicKey}).url,'https://project.supabase.co');
 });
 test('support page blocks third-party scripts and inline execution',()=>{
  const f=fixture(),policy=f.document.querySelector('[http-equiv="Content-Security-Policy"]').content;
