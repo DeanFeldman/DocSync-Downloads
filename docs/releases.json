@@ -20,6 +20,20 @@
         "size": 127038332
       },
       {
+        "name": "DocSync-Setup-v1.20.0-2026-12-09.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.20.0/DocSync-Setup-v1.20.0-2026-12-09.exe",
+        "updated_at": "2026-12-09T07:12:00Z",
+        "size": 127038332
+      },
+      {
+        "name": "DocSync-Setup-v1.20.0-2026-12-09.exe.sha256",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.20.0/DocSync-Setup-v1.20.0-2026-12-09.exe.sha256",
+        "updated_at": "2026-12-09T07:11:57Z",
+        "size": 103
+      },
+      {
         "name": "SHA256SUMS.txt",
         "state": "uploaded",
         "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.20.0/SHA256SUMS.txt",
@@ -49,6 +63,20 @@
         "size": 127026297
       },
       {
+        "name": "DocSync-Setup-v1.19.0-2026-12-08.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.19.0/DocSync-Setup-v1.19.0-2026-12-08.exe",
+        "updated_at": "2026-12-09T07:12:06Z",
+        "size": 127026297
+      },
+      {
+        "name": "DocSync-Setup-v1.19.0-2026-12-08.exe.sha256",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.19.0/DocSync-Setup-v1.19.0-2026-12-08.exe.sha256",
+        "updated_at": "2026-12-09T07:12:02Z",
+        "size": 103
+      },
+      {
         "name": "SHA256SUMS.txt",
         "state": "uploaded",
         "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.19.0/SHA256SUMS.txt",
@@ -76,6 +104,20 @@
         "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.18.1/DocSync-Setup-latest.exe",
         "updated_at": "2026-11-29T07:04:54Z",
         "size": 142586152
+      },
+      {
+        "name": "DocSync-Setup-v1.18.1-2026-11-29.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.18.1/DocSync-Setup-v1.18.1-2026-11-29.exe",
+        "updated_at": "2026-12-09T07:12:13Z",
+        "size": 142586152
+      },
+      {
+        "name": "DocSync-Setup-v1.18.1-2026-11-29.exe.sha256",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.18.1/DocSync-Setup-v1.18.1-2026-11-29.exe.sha256",
+        "updated_at": "2026-12-09T07:12:09Z",
+        "size": 103
       },
       {
         "name": "SHA256SUMS.txt",
