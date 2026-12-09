@@ -1,0 +1,122 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {JSDOM} from 'jsdom';
+import {mountSupport} from '../docs/support-app.js';
+import {publicConfig} from '../scripts/build-support.js';
+const html=await readFile('docs/support.html','utf8');
+const one='00000000-0000-0000-0000-000000000001',two='00000000-0000-0000-0000-000000000002';
+const thread={id:one,author:two,title:'Help <script>alert(1)</script>',body:'<img src=x onerror=alert(1)>',status:'Open',created_at:'2026-12-09T10:00:00Z',activity_at:'2026-12-09T10:00:00Z',category:'Sync',version:'1.20.0'};
+function fixture(){
+ const dom=new JSDOM(html,{url:'https://example.test/DocSync-Downloads/support.html'});
+ const {window}=dom,document=window.document;
+ window.HTMLElement.prototype.scrollIntoView=()=>{};
+ let onAuth;
+ const calls=[];
+ const api={admin:false,error:null,rows:[thread],replies:[],onQuery:null,
+  from(table){
+   const query={table,op:'select',args:[],filters:[]};
+   const chain={then(resolve,reject){calls.push(query);return Promise.resolve(api.onQuery?api.onQuery(query):{data:api.error?null:query.op==='insert'?{id:one}:query.single?thread:table==='support_replies'?api.replies:api.rows,error:api.error}).then(resolve,reject);}};
+   for(const method of ['select','order','range','eq','or','insert','update','delete','single','maybeSingle'])chain[method]=(...args)=>{
+    if(['insert','update','delete'].includes(method)){query.op=method;query.args=args;}
+    if(['single','maybeSingle'].includes(method))query.single=true;
+    query.filters.push([method,...args]);return chain;
+   };
+   return chain;
+  },
+  rpc:async()=>({data:api.admin}),
+  emitAuth(event,value){onAuth(event,value);},
+  auth:{onAuthStateChange(fn){onAuth=fn;return{data:{subscription:{unsubscribe(){}}}};},signOut:async()=>{onAuth('SIGNED_OUT',null);return{data:{}};}}
+ };
+ const app=mountSupport(document,window,api);
+ return{window,document,api,app,calls,$:id=>document.getElementById(id)};
+}
+const user=id=>({user:{id}});
+test('guests browse safely, cannot see posting/admin controls; pagination is bounded',async()=>{
+ const f=fixture();await f.app.session(null);
+ assert.equal(f.$('auth').hidden,false);assert.equal(f.$('composer').hidden,true);
+ assert.match(f.$('threads').textContent,/<script>alert/);
+ assert.equal(f.$('threads').querySelector('script,img'),null);
+ assert.ok(f.calls[0].filters.some(x=>x[0]==='range'&&x[1]===0&&x[2]===20));
+ assert.equal(f.$('threads').textContent.includes('Delete'),false);
+});
+test('search escapes literal wildcards and preserves PostgREST quoted values',async()=>{
+ const f=fixture();f.$('search').value='a%,body.eq.secret_"';await f.app.list();
+ const filter=f.calls[0].filters.find(x=>x[0]==='or')[1];
+ assert.equal(filter,'title.ilike.'+JSON.stringify('%a\\%,body.eq.secret\\_"%')+',body.ilike.'+JSON.stringify('%a\\%,body.eq.secret\\_"%'));
+});
+test('older discussions can be loaded beyond the first page',async()=>{
+ const f=fixture();f.api.rows=Array.from({length:21},(_,i)=>({...thread,title:'Thread '+i}));
+ await f.app.list();assert.equal(f.$('threads').children.length,20);assert.equal(f.$('load-more').hidden,false);
+ f.api.rows=[{...thread,title:'Older discussion'}];await f.app.list(true);
+ assert.equal(f.$('threads').children.length,21);assert.equal(f.$('load-more').hidden,true);
+});
+test('failed and expired-session submissions keep the account draft',async()=>{
+ const f=fixture();await f.app.init();await f.app.session(user(one));
+ const form=f.$('new-thread');form.elements.title.value='My draft';form.elements.body.value='Keep my wording';form.oninput();
+ f.api.error={message:'JWT expired',status:401};
+ await form.onsubmit({preventDefault(){},currentTarget:form});
+ assert.equal(f.$('auth').hidden,false);assert.equal(f.$('composer').hidden,true);
+ assert.match(f.window.sessionStorage.getItem('support-thread-'+one),/Keep my wording/);
+ assert.match(f.$('notice').textContent,/session expired/);
+ f.api.error=null;await f.app.session(null);assert.equal(form.elements.body.value,'');
+ await f.app.session(user(two));assert.equal(form.elements.title.value,'');
+ await f.app.session(user(one));assert.equal(form.elements.title.value,'My draft');
+});
+test('admin controls and trusted reply badge render; normal users cannot moderate',async()=>{
+ const f=fixture();f.api.admin=true;await f.app.session(user(one));
+ f.api.replies=[{id:two,author:one,body:'Staff response',is_admin:true,created_at:thread.created_at}];
+ await f.app.openThread(one);assert.match(f.$('detail').textContent,/Delete thread/);assert.match(f.$('detail').textContent,/Administrator/);
+ f.api.admin=false;await f.app.session(user(two));await f.app.openThread(one);
+ assert.doesNotMatch(f.$('detail').textContent,/Delete thread|Delete reply/);
+ assert.equal(f.$('discussion-list').hidden,true);
+});
+test('a delayed admin check cannot grant admin UI to a different signed-in user',async()=>{
+ const f=fixture();let finish;f.api.rpc=()=>new Promise(resolve=>{finish=resolve;});
+ const old=f.app.session(user(one));
+ f.api.rpc=async()=>({data:false});await f.app.session(user(two));finish({data:true});await old;
+ await f.app.openThread(one);assert.doesNotMatch(f.$('detail').textContent,/Delete thread/);
+});
+test('invalid and removed deep links give understandable errors',async()=>{
+ const f=fixture();await assert.rejects(f.app.openThread('javascript:alert(1)'),/invalid/);
+ f.api.onQuery=()=>({data:null});await assert.rejects(f.app.openThread(one),/removed|unavailable/);
+});
+test('registration, login and recovery use the current discussion redirect and clear passwords',async()=>{
+ const f=fixture(),requests=[];await f.app.init();
+ f.$('email').value='person@example.test';f.$('password').value='Example-password-123';
+ for(const action of ['signUp','signInWithPassword','resetPasswordForEmail','updateUser'])f.api.auth[action]=async(...args)=>{requests.push([action,...args]);return{data:{}};};
+ f.api.auth.getSession=async()=>({data:{session:user(one)}});
+ const event=control=>({preventDefault(){},currentTarget:control});
+ await f.$('register').onclick(event(f.$('register')));
+ assert.equal(requests[0][1].options.emailRedirectTo,'https://example.test/DocSync-Downloads/support.html');
+ assert.equal(f.$('password').value,'');
+ f.$('password').value='Example-password-123';await f.$('login').onsubmit(event(f.$('login')));
+ assert.equal(requests[1][0],'signInWithPassword');assert.equal(f.$('password').value,'');
+ await f.$('reset').onclick(event(f.$('reset')));assert.equal(requests[2][0],'resetPasswordForEmail');
+ f.api.emitAuth('PASSWORD_RECOVERY',user(one));await new Promise(resolve=>f.window.setTimeout(resolve,10));
+ assert.equal(f.$('recovery').hidden,false);assert.equal(f.$('composer').hidden,true);
+ f.$('new-password').value='New-example-password-123';await f.$('recovery').onsubmit(event(f.$('recovery')));
+ assert.equal(requests[3][0],'updateUser');assert.equal(f.$('new-password').value,'');assert.equal(f.$('recovery').hidden,true);
+});
+test('successful thread and reply submissions post plain fields and clear only the saved draft',async()=>{
+ const f=fixture();await f.app.init();await f.app.session(user(one));
+ const form=f.$('new-thread');form.elements.title.value='Question';form.elements.body.value='Description';form.oninput();
+ await form.onsubmit({preventDefault(){},currentTarget:form});
+ const create=f.calls.find(call=>call.table==='support_threads'&&call.op==='insert');
+ assert.deepEqual(Object.keys(create.args[0]).sort(),['body','category','title','version']);
+ assert.equal(f.window.sessionStorage.getItem('support-thread-'+one),null);
+ const reply=f.$('detail').querySelector('form');reply.elements.body.value='Follow up';reply.dispatchEvent(new f.window.Event('input',{bubbles:true}));
+ await reply.onsubmit({preventDefault(){},currentTarget:reply});
+ assert.deepEqual(f.calls.find(call=>call.table==='support_replies'&&call.op==='insert').args[0],{thread_id:one,body:'Follow up'});
+ assert.equal(f.window.sessionStorage.getItem('support-reply-'+one+'-'+one),null);
+});
+test('production configuration refuses service keys and external project URLs',()=>{
+ for(const key of ['sb_secret_private','eyJhbGciOiJIUzI1NiJ9.service_role',''])assert.throws(()=>publicConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_KEY:key}));
+ assert.throws(()=>publicConfig({SUPABASE_URL:'https://project.supabase.co.evil.test',SUPABASE_KEY:'sb_publishable_example'}));
+ assert.equal(publicConfig({SUPABASE_URL:'https://project.supabase.co',SUPABASE_KEY:'sb_publishable_example'}).url,'https://project.supabase.co');
+});
+test('support page blocks third-party scripts and inline execution',()=>{
+ const f=fixture(),policy=f.document.querySelector('[http-equiv="Content-Security-Policy"]').content;
+ assert.match(policy,/script-src 'self'/);assert.doesNotMatch(policy,/unsafe-inline|cdn\.jsdelivr/);
+ assert.equal(f.document.querySelector('meta[name="referrer"]').content,'no-referrer');
+});
