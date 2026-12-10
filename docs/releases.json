@@ -1,5 +1,55 @@
 [
   {
+    "tag_name": "v1.21.0",
+    "name": "DocSync v1.21.0",
+    "published_at": "2026-12-10T07:57:44Z",
+    "body": "# DocSync v1.21.0\r\n\r\n## Update notices inside DocSync\r\n\r\n- DocSync now checks for newer stable releases while the app is open. Use **Updates** in the ribbon to check manually or read release notes.\r\n- Everyone receives stable updates. There is no update-channel setting, and preview releases are never offered.\r\n- When an update is available, DocSync shows its version and lets you choose when to download it. Downloads are authenticated against a public verification key shipped in the app and checked for completeness and altered contents before installation.\r\n- Save your work and return Home before installing. DocSync waits for the document service to confirm that files are saved and closed, then asks before starting the Windows installer and closing the app. **Later** postpones the update; ordinary app exit does not install it automatically.\r\n- Existing workspaces, document files, version history, tasks and appearance settings are stored outside the installation folder.\r\n\r\n**Install this release manually once if you are using an older public version.** The new update notices become available after that installation. A newer stable release can then be offered inside DocSync. The supplied local test build already includes the updater and can be used to test upgrading to this release.\r\n\r\n## Shared document editing fixes\r\n\r\n- Improve saves that combine deleting a table row with editing a surviving paragraph or list item.\r\n- Preserve existing numbering when applying matching edits and adding numbered paragraphs to related files.\r\n- Improve save confirmation while the local database is busy saving several matching documents.\r\n- Make wording comparisons and sync-result explanations clearer and less repetitive.\r\n\r\nChanges continue to apply to matching content. File-specific wording and structural differences can still require review; check the sync results after saving.\r\n\r\n## Installation\r\n\r\nWindows 64-bit. The local ONLYOFFICE service is required for document editing; see the [setup guide](https://deanfeldman.github.io/DocSync-Downloads/setup.html).\r\n\r\nThe Windows installer does not yet have commercial publisher signing. Authenticated update metadata is a separate protection and does not remove Windows SmartScreen warnings.\r\n\r\nThe real upgrade check for this first updater-enabled release is still being completed. Keep a workspace backup when validating the upgrade, and confirm your saved document sets and editor open correctly afterward.\r\n\n",
+    "assets": [
+      {
+        "name": "DocSync-Setup-1.21.0.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.21.0/DocSync-Setup-1.21.0.exe",
+        "updated_at": "2026-12-10T07:57:43Z",
+        "size": 127054452
+      },
+      {
+        "name": "DocSync-Setup-latest.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.21.0/DocSync-Setup-latest.exe",
+        "updated_at": "2026-12-10T07:57:43Z",
+        "size": 127054452
+      },
+      {
+        "name": "DocSync-Setup-v1.21.0-2026-12-10.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.21.0/DocSync-Setup-v1.21.0-2026-12-10.exe",
+        "updated_at": "2026-12-10T07:57:55Z",
+        "size": 127054452
+      },
+      {
+        "name": "DocSync-Setup-v1.21.0-2026-12-10.exe.sha256",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.21.0/DocSync-Setup-v1.21.0-2026-12-10.exe.sha256",
+        "updated_at": "2026-12-10T07:57:50Z",
+        "size": 103
+      },
+      {
+        "name": "docsync-update.json",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.21.0/docsync-update.json",
+        "updated_at": "2026-12-10T07:57:39Z",
+        "size": 470
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.21.0/SHA256SUMS.txt",
+        "updated_at": "2026-12-10T07:57:39Z",
+        "size": 184
+      }
+    ]
+  },
+  {
     "tag_name": "v1.20.0",
     "name": "DocSync v1.20.0",
     "published_at": "2026-12-09T06:55:23Z",
