@@ -1,5 +1,55 @@
 [
   {
+    "tag_name": "v1.22.0",
+    "name": "DocSync v1.22.0",
+    "published_at": "2026-12-12T14:46:25Z",
+    "body": "# DocSync v1.22.0\r\n\r\n## Easier document-set creation\r\n\r\n- Drag DOCX files onto the creation panel to add them. More drops and picker selections append to the selected files.\r\n- Drag the six-dot handles to put selected documents in the order you want before creating a set. The handles also support keyboard arrows and Home/End.\r\n- Drop documents onto an existing set's Files strip to add them. Dragging over the Files toggle expands a collapsed strip. The Add button remains available.\r\n- Document sets cannot be created or renamed to a name already used in the current local workspace. Capitalisation and extra spaces do not make a name different. Existing saved sets remain available.\r\n\r\n## Shared editing and save fixes\r\n\r\n- Improve sharing of text colour, superscript/subscript, case changes, and edits to wording around file-specific values.\r\n- Preserve paragraph templates, blank lines, page breaks, and target list numbering when adding matching paragraphs.\r\n- Support shared footnote/endnote edits and new references, with safe allocation of note and relationship identifiers.\r\n- Improve copying of supported shapes and images, including the compatibility versions that Word and ONLYOFFICE store together.\r\n- Improve shared header/footer labels beside page-number fields while retaining each target's page-number field and private wording.\r\n- Carry odd/even header/footer settings and matching section page-number formats alongside imported footer content.\r\n- Fix saving ordinary documents that omit Word's optional numbering definitions.\r\n- Avoid creating a new document version for serialization-only saves, reducing unnecessary outdated-editor conflicts.\r\n- Refresh matching data after page-setting changes so mixed saves do not reuse an older search snapshot.\r\n- A stale-search save warning now offers **Rescan** to retry the retained failed draft without closing the editor. Genuine document-version conflicts remain protected.\r\n\r\n## Clearer comparisons and results\r\n\r\n- The wording panel ignores automatic page-number and page-count values in headers and footers. Numbers typed as ordinary text are still compared.\r\n- Match corresponding header/footer variants by their role and sections rather than internal DOCX filenames.\r\n- Keep the original paragraph available for editor navigation when generated page values are excluded from the displayed wording.\r\n- Show actual per-document wording, formatting and structural changes in the sync results.\r\n\r\n## Installation and compatibility\r\n\r\nWindows 64-bit. Existing workspaces, document files, version history, tasks and appearance settings remain outside the installation folder. The local ONLYOFFICE service is required; see the [Windows setup guide](https://deanfeldman.github.io/DocSync-Downloads/setup.html).\r\n\r\nShared updates apply to eligible matching content. Private wording, different existing settings, ambiguous matches and unsupported Word structures may be retained or require review. Check each file's sync results after saving; this release does not make every Word structure eligible for automatic sharing.\r\n\r\nThe Windows installer does not yet have commercial publisher signing. Signed update metadata and SHA-256 verification are separate protections and do not remove Windows SmartScreen warnings.\r\n\n",
+    "assets": [
+      {
+        "name": "DocSync-Setup-1.22.0.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.22.0/DocSync-Setup-1.22.0.exe",
+        "updated_at": "2026-12-12T14:46:24Z",
+        "size": 127120096
+      },
+      {
+        "name": "DocSync-Setup-latest.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.22.0/DocSync-Setup-latest.exe",
+        "updated_at": "2026-12-12T14:46:24Z",
+        "size": 127120096
+      },
+      {
+        "name": "DocSync-Setup-v1.22.0-2026-12-12.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.22.0/DocSync-Setup-v1.22.0-2026-12-12.exe",
+        "updated_at": "2026-12-12T14:46:33Z",
+        "size": 127120096
+      },
+      {
+        "name": "DocSync-Setup-v1.22.0-2026-12-12.exe.sha256",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.22.0/DocSync-Setup-v1.22.0-2026-12-12.exe.sha256",
+        "updated_at": "2026-12-12T14:46:29Z",
+        "size": 103
+      },
+      {
+        "name": "docsync-update.json",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.22.0/docsync-update.json",
+        "updated_at": "2026-12-12T14:46:20Z",
+        "size": 470
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.22.0/SHA256SUMS.txt",
+        "updated_at": "2026-12-12T14:46:20Z",
+        "size": 184
+      }
+    ]
+  },
+  {
     "tag_name": "v1.21.0",
     "name": "DocSync v1.21.0",
     "published_at": "2026-12-10T07:57:44Z",
