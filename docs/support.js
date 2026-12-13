@@ -1,5 +1,6 @@
 import {SUPABASE_URL,SUPABASE_KEY} from './support-config.js';
 import {mountSupport} from './support-app.js';
+import {websiteAuthOptions} from './website-auth.js';
 async function start() {
  if(!SUPABASE_URL||!SUPABASE_KEY) throw Error('Support is not connected yet.');
  const {createClient}=await import('./vendor/supabase.js');
@@ -9,7 +10,7 @@ async function start() {
   for(const field of ['error','error_code','error_description'])callback.searchParams.delete(field);
   callback.hash='';window.history.replaceState(null,'',callback);
  }
- const db=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce',storageKey:'docsync-support-auth'}});
+ const db=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:websiteAuthOptions});
  await mountSupport(document,window,db,{authError}).init();
 }
 start().catch(()=>{

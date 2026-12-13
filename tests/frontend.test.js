@@ -18,7 +18,7 @@ function fixture(options={}){
  window.HTMLElement.prototype.scrollIntoView=()=>{};
  let onAuth;
  const calls=[];
- const api={admin:false,error:null,rows:[thread],replies:[],onQuery:null,
+ const api={admin:false,access:'user',error:null,rows:[thread],replies:[],onQuery:null,
   from(table){
    const query={table,op:'select',args:[],filters:[]};
    const chain={then(resolve,reject){calls.push(query);return Promise.resolve(api.onQuery?api.onQuery(query):{data:api.error?null:query.op==='insert'?{id:one}:query.single?thread:table==='support_replies'?api.replies:api.rows,error:api.error}).then(resolve,reject);}};
@@ -29,7 +29,7 @@ function fixture(options={}){
    };
    return chain;
   },
-  rpc:async()=>({data:api.admin}),
+  rpc:async name=>({data:name==='product_access'?api.access:api.admin}),
   emitAuth(event,value){onAuth(event,value);},
   auth:{onAuthStateChange(fn){onAuth=fn;return{data:{subscription:{unsubscribe(){}}}};},signOut:async()=>{onAuth('SIGNED_OUT',null);return{data:{}};}}
  };
@@ -37,6 +37,23 @@ function fixture(options={}){
  return{window,document,api,app,calls,$:id=>document.getElementById(id)};
 }
 const user=id=>({user:{id}});
+test('dashboard navigation appears only for verified product owners and clears on logout',async()=>{
+ const f=fixture();await f.app.session(null);assert.equal(f.$('dashboard-link').hidden,true);
+ f.api.admin=true;f.api.access='support';await f.app.session(user(one));assert.equal(f.$('dashboard-link').hidden,true);
+ f.api.admin=false;f.api.access='owner';await f.app.session(user(one));assert.equal(f.$('dashboard-link').hidden,false);assert.equal(f.$('dashboard-link').getAttribute('href'),'admin/');
+ await f.app.session(null);assert.equal(f.$('dashboard-link').hidden,true);
+ f.api.access='user';await f.app.session(user(two));assert.equal(f.$('dashboard-link').hidden,true);
+});
+test('a delayed owner lookup cannot expose dashboard navigation to the next account',async()=>{
+ const f=fixture();let finish;f.api.rpc=name=>name==='product_access'?new Promise(resolve=>{finish=resolve;}):Promise.resolve({data:false});
+ const old=f.app.session(user(one));await new Promise(resolve=>setTimeout(resolve,0));
+ f.api.rpc=async name=>({data:name==='product_access'?'user':false});await f.app.session(user(two));finish({data:'owner'});await old;
+ assert.equal(f.$('dashboard-link').hidden,true);
+});
+test('an unavailable owner lookup keeps support usable and the dashboard hidden',async()=>{
+ const f=fixture();f.api.rpc=async name=>name==='product_access'?{error:{message:'Unavailable'}}:{data:false};await f.app.session(user(one));
+ assert.equal(f.$('dashboard-link').hidden,true);assert.equal(f.$('forum').hidden,false);assert.ok(f.$('threads').children.length);
+});
 test('guests browse safely, cannot see posting/admin controls; pagination is bounded',async()=>{
  const f=fixture();await f.app.session(null);
  assert.equal(f.$('auth').hidden,false);assert.equal(f.$('composer').hidden,true);

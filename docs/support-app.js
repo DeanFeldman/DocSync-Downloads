@@ -106,6 +106,7 @@ async function openThread(id,focus=false){
 }
 async function session(s){
  const token=++epoch;user=s?.user;admin=false;listEpoch++;detailEpoch++;
+ $('dashboard-link').hidden=true;
  if(!user)recovering=false;
  $('auth').hidden=!!user||recovering;$('forum').hidden=true;$('recovery').hidden=!recovering;$('sign-in').hidden=!!user||recovering;
  if(user&&!recovering)closeAuth();
@@ -114,11 +115,12 @@ async function session(s){
  $('composer').hidden=!user;$('logout').hidden=!user;$('mine-label').hidden=!user;
  if(!user){$('mine').checked=false;$('forum').hidden=false;notice('Browse public discussions or sign in to post.');if(authError){openAuth();notice(authError,true);authError='';}await list();if(token!==epoch)return;const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);return;}
  const isAdmin=check(await db.rpc('support_is_admin'));if(token!==epoch)return;admin=isAdmin;
+ const ownerLookup=(async()=>{try{const access=check(await db.rpc('product_access'));if(token===epoch)$('dashboard-link').hidden=access!=='owner';}catch{if(token===epoch)$('dashboard-link').hidden=true;}})();
  $('forum').hidden=false;notice(admin?'Signed in as support staff.':'Signed in.');
  const form=$('new-thread');form.reset();
  const key='support-thread-'+user.id;
  try{const saved=JSON.parse(sessionStorage.getItem(key)||'{}');for(const field of form.elements)if(field.name&&saved[field.name]!=null)field.value=saved[field.name];}catch{}
- await list();if(token!==epoch)return;const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);
+ await Promise.all([list(),ownerLookup]);if(token!==epoch)return;const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);
 }
 async function init(){
  $('google-sign-in').onclick=run(async()=>{
