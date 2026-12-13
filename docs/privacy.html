@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What optional DocSync usage sharing collects, how to turn it off and how long data is kept.">
+  <meta name="theme-color" content="#173b68">
+  <title>Usage sharing and privacy — DocSync</title>
+  <link rel="icon" href="icon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="site.css?v=6">
+  <script src="site.js?v=6" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="DocSync home">DocSync</a>
+    <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a><a href="setup.html">Setup guide</a><a href="releases.html">Releases</a><a href="support.html">Support</a><a class="nav-download" href="./#download">Get DocSync </a></nav>
+  </header>
+  <main id="main">
+    <section class="section wrap" aria-labelledby="privacy-title">
+      <p class="eyebrow">OPTIONAL USAGE SHARING</p>
+      <h1 id="privacy-title">Your choice. Your documents.</h1>
+      <p>Privacy notice version 1 · Updated 13 December 2026</p>
+      <h2>Off until you choose</h2>
+      <p>DocSync asks whether you want to share usage statistics. Choosing “Not now”, closing the notice or pressing Escape leaves sharing off. You can change your choice under Privacy. You do not need an account, and declining does not limit document editing.</p>
+      <h2>What is shared</h2>
+      <p>If you opt in, DocSync sends its app version, setup and editor-opening outcomes, source-save and matching-file update outcomes, approved skip categories, workspace creation/opening outcomes, import/export/backup/restore outcomes and selected feature activations. File counts and durations are grouped into ranges.</p>
+      <p>Events have random identifiers to avoid counting retries twice, and a random session identifier that changes when the app restarts or you change your consent. These statistics do not identify unique people or track returning users across sessions.</p>
+      <h2>What is excluded</h2>
+      <p>Analytics excludes document text, filenames, local paths, document and workspace identifiers, account names and email addresses, persistent device identifiers, searches, clipboard content, screenshots, recordings and raw diagnostic messages. No document files are uploaded as analytics.</p>
+      <h2>Where it goes and who can see it</h2>
+      <p>The collector uses DocSync’s existing Supabase project in the EU West (Ireland) region. App credentials allow submission to the protected collector; they do not allow people to read analytics or other users’ data. Reports are intended for authorised DocSync maintainers and are not public.</p>
+      <p>The service provider necessarily processes network metadata such as IP addresses when handling requests. Provider operational logs and backups are separate from the analytics reports and may have different retention. We do not add IP addresses, browser content or request headers to analytics events.</p>
+      <h2>Retention and small groups</h2>
+      <p>A scheduled daily cleanup removes raw events older than 30 days. Daily aggregate counts are retained for up to one year. Report cells with fewer than five contributing sessions are suppressed. Daily aggregates contain counts, not session identifiers. Cleanup depends on the scheduled job succeeding; provider backups and operational logs are not removed by that job.</p>
+      <h2>Changing your mind</h2>
+      <p>Turning sharing off stops new events, discards unsent events and attempts to cancel any upload in progress. It cannot recall an upload already received. Previously received data expires through the retention process. Because there is no persistent user identifier, we cannot reliably locate every historical session belonging to one person.</p>
+      <p>Unsent events stay only in memory. They may be dropped when offline, after repeated failures or when the queue is full. Analytics cannot prevent saving or editing your documents. A change to this notice’s policy version requires a fresh choice before collection resumes.</p>
+      <h2>Downloads and support are separate</h2>
+      <p>GitHub’s installer download counts are separate from opted-in application statistics. Neither download counts nor session counts are exact user counts. For questions, <a href="support.html">contact DocSync Support</a>. Do not include confidential documents or private information in public support posts.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="./">DocSync</a><p>Related documents. Kept in sync.</p><nav aria-label="Footer"><a href="setup.html">Setup</a><a href="releases.html">All releases</a><a href="support.html">Support</a></nav></footer>
+</body>
+</html>
