@@ -16,6 +16,8 @@ export async function buildSupport(env=process.env) {
     await writeFile('docs/support-config.js',`export const SUPABASE_URL=${JSON.stringify(url)};\nexport const SUPABASE_KEY=${JSON.stringify(key)};\n`);
     const html=await readFile('docs/support.html','utf8');
     await writeFile('docs/support.html',html.replace(/connect-src 'self' https:\/\/(?:\*|[a-z0-9-]+)\.supabase\.co/,`connect-src 'self' ${url}`));
+    const admin=await readFile('docs/admin/index.html','utf8');
+    await writeFile('docs/admin/index.html',admin.replace(/connect-src 'self' https:\/\/(?:\*|[a-z0-9-]+)\.supabase\.co/,`connect-src 'self' ${url}`));
   }
 }
 if(process.argv[1]&&new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1')===process.argv[1].replaceAll('\\','/'))await buildSupport();

@@ -109,7 +109,7 @@ test('failed and expired-session submissions keep the account draft',async()=>{
 test('admin controls and trusted reply badge render; normal users cannot moderate',async()=>{
  const f=fixture();f.api.admin=true;await f.app.session(user(one));
  f.api.replies=[{id:two,author:one,body:'Staff response',is_admin:true,created_at:thread.created_at}];
- await f.app.openThread(one);assert.match(f.$('detail').textContent,/Delete thread/);assert.match(f.$('detail').textContent,/Administrator/);
+ await f.app.openThread(one);assert.match(f.$('detail').textContent,/Delete thread/);assert.match(f.$('detail').textContent,/Support staff/);
  f.api.admin=false;await f.app.session(user(two));await f.app.openThread(one);
  assert.doesNotMatch(f.$('detail').textContent,/Delete thread|Delete reply/);
  assert.equal(f.$('discussion-list').hidden,true);

@@ -90,11 +90,11 @@ async function openThread(id,focus=false){
   detail.append(button('Delete thread',async()=>{if(!window.confirm('Permanently delete this thread and all replies?'))return;check(await db.from('support_threads').delete().eq('id',id));detail.hidden=true;detail.replaceChildren();$('discussion-list').hidden=false;current=null;const url=new URL(location.href);url.searchParams.delete('thread');history.replaceState(null,'',url);await list();}));
  }
  for(const r of replies){
-  const card=post(author(r.author)+(r.is_admin?' · Administrator':''),r.body,new Date(r.created_at).toLocaleString());
+  const card=post(author(r.author)+(r.is_admin?' · Support staff':''),r.body,new Date(r.created_at).toLocaleString());
   if(admin)card.append(button('Delete reply',async()=>{if(window.confirm('Permanently delete this reply?')){check(await db.from('support_replies').delete().eq('id',r.id));await openThread(id);}}));
   detail.append(card);
  }
- if(t.status==='Resolved')detail.append(el('p','This discussion is resolved. An administrator can reopen it if needed.'));
+ if(t.status==='Resolved')detail.append(el('p','This discussion is resolved. Support staff can reopen it if needed.'));
  if(!user&&t.status!=='Resolved')detail.append(button('Sign in to reply',openAuth));
  if(user&&t.status!=='Resolved'){
   const form=el('form',''),label=el('label','Reply'),area=el('textarea',''),submit=el('button','Post reply');
@@ -114,7 +114,7 @@ async function session(s){
  $('composer').hidden=!user;$('logout').hidden=!user;$('mine-label').hidden=!user;
  if(!user){$('mine').checked=false;$('forum').hidden=false;notice('Browse public discussions or sign in to post.');if(authError){openAuth();notice(authError,true);authError='';}await list();if(token!==epoch)return;const id=new URL(location.href).searchParams.get('thread');if(id)await openThread(id);return;}
  const isAdmin=check(await db.rpc('support_is_admin'));if(token!==epoch)return;admin=isAdmin;
- $('forum').hidden=false;notice(admin?'Signed in as administrator.':'Signed in.');
+ $('forum').hidden=false;notice(admin?'Signed in as support staff.':'Signed in.');
  const form=$('new-thread');form.reset();
  const key='support-thread-'+user.id;
  try{const saved=JSON.parse(sessionStorage.getItem(key)||'{}');for(const field of form.elements)if(field.name&&saved[field.name]!=null)field.value=saved[field.name];}catch{}
