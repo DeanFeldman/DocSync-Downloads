@@ -1,5 +1,55 @@
 [
   {
+    "tag_name": "v1.23.0",
+    "name": "DocSync v1.23.0",
+    "published_at": "2026-12-13T13:46:06Z",
+    "body": "# DocSync v1.23.0\r\n\r\n## Optional usage statistics\r\n\r\n- A first-run notice lets you choose whether to share usage statistics. Sharing starts off; choosing Not now leaves it off. Editing documents does not require sharing or signing in.\r\n- Change your choice at any time through **Privacy** in the app's top bar. Turning sharing off stops collection and discards unsent events.\r\n- If enabled, DocSync shares app version, setup/editor outcomes, save and matching-file results, transfer outcomes and selected feature counts. Partial or skipped matching-file updates are distinct from successful source saves.\r\n- Document text, filenames, paths, searches, screenshots and persistent device/account identifiers are excluded. Offline delivery is best-effort and does not block editing.\r\n- Raw events expire through scheduled cleanup after 30 days; daily counts are kept for one year. Small samples are hidden. Provider logs and backups have separate retention. Read the [privacy notice](https://deanfeldman.github.io/DocSync-Downloads/privacy.html) for details.\r\n\r\n## Guided Windows editor setup\r\n\r\n- When the local editor is unavailable, DocSync offers **Set up editor** and guides preparation of its local editor environment.\r\n- Setup explains required Windows approval or restart, retains progress and offers retry. Existing compatible editor installations continue through the normal startup path.\r\n- Setup requires a supported Windows 11 x64 computer with virtualisation available, sufficient memory/disk space and internet access. Organisational restrictions or unsupported configurations may require support; DocSync does not bypass Windows security or restart the computer without your action.\r\n\r\n## Developer reports\r\n\r\nThe website now has a private product-owner dashboard for aggregate usage and download statistics. Support staff have separate permissions and cannot view product reports or manage owner roles. Ordinary DocSync users do not need a dashboard account. This website feature is separate from desktop document editing.\r\n\r\n## Compatibility and updates\r\n\r\nExisting documents, saved workspaces, version history, tasks and appearance settings stay outside the installation folder. Install this version over your existing installation; save active work before updating.\r\n\r\nWindows 64-bit. The installer remains commercially unsigned, so Windows may show a SmartScreen warning. Authenticated update metadata and SHA-256 checksums are separate protections and do not remove that warning. See the [setup guide](https://deanfeldman.github.io/DocSync-Downloads/setup.html) and [release history](https://deanfeldman.github.io/DocSync-Downloads/releases.html).\r\n\r\nMatching updates still depend on eligible content and explicit review where required. Review each document's sync results after saving. Usage reports describe observed, opted-in outcomes rather than independently verifying every document's content.\r\n\n",
+    "assets": [
+      {
+        "name": "DocSync-Setup-1.23.0.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.23.0/DocSync-Setup-1.23.0.exe",
+        "updated_at": "2026-12-13T13:46:05Z",
+        "size": 127130973
+      },
+      {
+        "name": "DocSync-Setup-latest.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.23.0/DocSync-Setup-latest.exe",
+        "updated_at": "2026-12-13T13:46:05Z",
+        "size": 127130973
+      },
+      {
+        "name": "DocSync-Setup-v1.23.0-2026-12-13.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.23.0/DocSync-Setup-v1.23.0-2026-12-13.exe",
+        "updated_at": "2026-12-13T13:46:17Z",
+        "size": 127130973
+      },
+      {
+        "name": "DocSync-Setup-v1.23.0-2026-12-13.exe.sha256",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.23.0/DocSync-Setup-v1.23.0-2026-12-13.exe.sha256",
+        "updated_at": "2026-12-13T13:46:13Z",
+        "size": 103
+      },
+      {
+        "name": "docsync-update.json",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.23.0/docsync-update.json",
+        "updated_at": "2026-12-13T13:46:01Z",
+        "size": 470
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.23.0/SHA256SUMS.txt",
+        "updated_at": "2026-12-13T13:46:01Z",
+        "size": 184
+      }
+    ]
+  },
+  {
     "tag_name": "v1.22.0",
     "name": "DocSync v1.22.0",
     "published_at": "2026-12-12T14:46:25Z",
