@@ -48,3 +48,15 @@ test('sign-in dialog clears passwords on close and on successful login',async t=
  const f=fixture(t);await f.app.init();f.$('sign-in').click();f.$('password').value='synthetic';f.$('auth-close').click();assert.equal(f.$('password').value,'');
  f.$('sign-in').click();f.$('email').value='owner@example.test';f.$('password').value='synthetic';f.$('login').dispatchEvent(new f.window.Event('submit',{cancelable:true}));await settle();assert.equal(f.$('auth-dialog').open,false);assert.equal(f.$('password').value,'');
 });
+test('heatmaps load only for owners, use explicit filters and clear private cells on logout',async t=>{
+ const f=fixture(t,{session:signedIn});f.api.hook=name=>name==='product_heatmap'?{data:{screen:'workspace',layout:'wide-v1',size:'regular',cells:[],versions:[]}}:null;
+ await f.app.init();assert.ok(!f.api.calls.some(x=>x.name==='product_heatmap'));f.$('heat-screen').value='workspace';f.$('heat-size').value='regular';f.$('heatmap-tab').click();await settle();
+ const call=f.api.calls.find(x=>x.name==='product_heatmap');assert.equal(call.args.p_screen,'workspace');assert.equal(call.args.p_layout,'wide-v1');assert.equal(call.args.p_size,'regular');
+ assert.equal(f.$('heatmap').hidden,false);assert.equal(f.$('overview').hidden,true);
+ await f.app.session(null);assert.equal(f.$('heatmap-reference').children.length,0);
+});
+test('a delayed heatmap response cannot restore private data after sign-out',async t=>{
+ const f=fixture(t,{session:signedIn});await f.app.init();let resolve;f.api.hook=name=>name==='product_heatmap'?new Promise(done=>{resolve=done;}):null;
+ f.$('heatmap-tab').click();await settle();await f.app.session(null);resolve({data:{screen:'home',layout:'wide-v1',size:'wide',cells:[]}});await settle();
+ assert.equal(f.$('heatmap-reference').children.length,0);assert.equal(f.$('owner-area').hidden,true);
+});
