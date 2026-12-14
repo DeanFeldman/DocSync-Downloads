@@ -1,5 +1,55 @@
 [
   {
+    "tag_name": "v1.24.0",
+    "name": "DocSync v1.24.0",
+    "published_at": "2026-12-14T10:07:11Z",
+    "body": "# DocSync v1.24.0\r\n\r\n## Download and add documents\r\n\r\n- Choose **Download workspace** from a saved workspace's options to download its current saved Word documents together as a ZIP.\r\n- The narrow rail beside Wording differences now has a download icon and a plus icon. Download offers the current Word document or the complete set as a ZIP. Plus opens a compact panel for choosing or dropping additional DOCX files.\r\n- Both panels close when you click away or press Escape. They remain available when the comparison panel is collapsed, and the old Add/drop prompt no longer occupies the file strip.\r\n- Downloads contain saved content. Save in the editor first to include your most recent edits. Workspace ZIPs contain Word documents; the separate full device backup remains under **Local data**.\r\n\r\n## Clearer save results and stronger save checks\r\n\r\n- Shared-save feedback distinguishes partly applied changes from a complete shared update, including when a file receives some edits while others are skipped.\r\n- DocSync reads each newly saved document back from its final storage location and checks its checksum before committing the current version. A failed check rolls back that operation and preserves the draft for retry or Rescan.\r\n- Regression coverage checks mixed table, list, paragraph and formatting changes against the exported document contents. **This file only** continues to protect the other documents.\r\n\r\n## Optional usage statistics\r\n\r\n- The usage-sharing notice now follows the app's design. A new consent choice is required before the expanded collection starts; sharing remains optional and off unless you enable it.\r\n- With consent, limited click counts cover approved app controls. Editor contents, document text, filenames, paths, searches, screenshots, field values and persistent device/account identifiers are excluded.\r\n- Editor-readiness measurements now wait until the editor reports that its document is ready. An opening request alone is no longer recorded as a successful editor opening.\r\n- Privacy controls and the [privacy notice](https://deanfeldman.github.io/DocSync-Downloads/privacy.html) explain collection and retention. No sign-in is required to edit documents.\r\n\r\n## Updating\r\n\r\nSave active work before updating. Existing saved workspaces, Word documents, version history, tasks and appearance preferences remain in their existing local storage.\r\n\r\nWindows 64-bit. The installer remains commercially unsigned, so Windows may display a SmartScreen warning. Authenticated update metadata and SHA-256 checksums do not remove that warning. See the [setup guide](https://deanfeldman.github.io/DocSync-Downloads/setup.html).\r\n\r\nShared updates still depend on safely matching content. Review the per-file results after saving; table deletions containing file-specific wording retain their approval step.\r\n\n",
+    "assets": [
+      {
+        "name": "DocSync-Setup-1.24.0.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.24.0/DocSync-Setup-1.24.0.exe",
+        "updated_at": "2026-12-14T10:07:10Z",
+        "size": 127135065
+      },
+      {
+        "name": "DocSync-Setup-latest.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.24.0/DocSync-Setup-latest.exe",
+        "updated_at": "2026-12-14T10:07:10Z",
+        "size": 127135065
+      },
+      {
+        "name": "DocSync-Setup-v1.24.0-2026-12-14.exe",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.24.0/DocSync-Setup-v1.24.0-2026-12-14.exe",
+        "updated_at": "2026-12-14T10:07:22Z",
+        "size": 127135065
+      },
+      {
+        "name": "DocSync-Setup-v1.24.0-2026-12-14.exe.sha256",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.24.0/DocSync-Setup-v1.24.0-2026-12-14.exe.sha256",
+        "updated_at": "2026-12-14T10:07:18Z",
+        "size": 103
+      },
+      {
+        "name": "docsync-update.json",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.24.0/docsync-update.json",
+        "updated_at": "2026-12-14T10:07:05Z",
+        "size": 470
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/DeanFeldman/DocSync-Downloads/releases/download/v1.24.0/SHA256SUMS.txt",
+        "updated_at": "2026-12-14T10:07:05Z",
+        "size": 184
+      }
+    ]
+  },
+  {
     "tag_name": "v1.23.0",
     "name": "DocSync v1.23.0",
     "published_at": "2026-12-13T13:46:06Z",
